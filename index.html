@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Loads nothing from anybody else, and may talk to one address only: Kinlap's server, for the waitlist. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://fltmtwhbpejtcuxktcqc.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Kinlap: Finish together.</title>
+<meta name="description" content="Finish together. Join the Kinlap waitlist.">
+<meta name="theme-color" content="#f3f3f3">
+<meta property="og:title" content="Kinlap">
+<meta property="og:description" content="Finish together.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kinlap.com/">
+<meta property="og:image" content="https://kinlap.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="assets/hill-mobile.jpg" width="911" height="1727">
+    <img class="hill" src="assets/hill-desktop.jpg" width="1586" height="992" fetchpriority="high"
+         alt="Two runners climbing a grassy hill, one following the other, hills fading into mist behind them">
+  </picture>
+
+  <img class="wordmark" src="assets/kinlap-wordmark-black.png" width="1200" height="360" alt="Kinlap">
+
+  <div class="center">
+    <h1><img src="assets/finish-together.svg" width="702" height="110" alt="Finish together."></h1>
+    <div class="join">
+      <button class="pill" id="open" type="button" aria-expanded="false" aria-controls="waitlist"><img src="assets/join-the-waitlist.svg" width="262" height="50" alt="Join the waitlist"></button>
+      <form class="field" id="waitlist" novalidate hidden>
+        <label class="sr" for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+               autocapitalize="off" spellcheck="false" placeholder="Email address" aria-describedby="note">
+        <button type="submit">Join</button>
+      </form>
+      <p class="note" id="note" role="status"></p>
+      <a class="privacy" id="privacy" href="/privacy/#waitlist" hidden>Privacy</a>
+    </div>
+  </div>
+
+  <nav class="foot" aria-label="About Kinlap">
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/support/">Help</a>
+  </nav>
+</main>
+<script src="waitlist.js"></script>
+</body>
+</html>

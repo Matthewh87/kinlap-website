@@ -1,0 +1,78 @@
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(assets/Inter_400Regular.ttf) format("truetype"); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(assets/Inter_500Medium.ttf) format("truetype"); }
+
+/* Every size is a measurement from the mockup in its own pixels, times --u.
+   Desktop mockup: 1586 x 992. Phone mockup: 911 x 1727. */
+:root {
+  --paper: #f3f3f3;
+  --ink: #000;
+  --vh: 100vh;
+  --u: min(100vw / 1586, var(--vh) / 992);
+  --logo-top: 64; --logo-w: 124; --logo-x: 3;
+  --k: calc(var(--u) * .806); --h1-x: 2; --h1-y: -1; --base: 404;
+  --gap: 66; --pill-w: 263; --pill-h: 62;
+  --frame: 992;
+}
+@supports (height: 100svh) { :root { --vh: 100svh; } }
+@media (max-aspect-ratio: 4/5) {
+  :root {
+    --u: min(100vw / 911, var(--vh) / 1400);
+    --logo-top: 147; --logo-w: 182; --logo-x: 0;
+    --k: var(--u); --h1-x: 1.5; --h1-y: 0; --base: 688;
+    --gap: 102; --pill-w: 388; --pill-h: 91;
+    --frame: 1727;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+/* Inter only where it is seen, in the form. On the whole page it would be loaded at once, for the pictures' descriptions. */
+body { background: var(--paper); color: var(--ink); font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.note, .privacy { font-family: Inter, "Helvetica Neue", Arial, sans-serif; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.stage { position: relative; height: var(--vh); min-height: 320px; overflow: hidden; }
+.hill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+
+.wordmark {
+  position: absolute; left: 50%; translate: calc(-50% + var(--logo-x) * var(--u)) 0;
+  top: calc(var(--logo-top) / var(--frame) * var(--vh));
+  width: max(72px, var(--logo-w) * var(--u)); height: auto;
+}
+
+.center { position: absolute; inset-inline: 0; top: calc(var(--base) / var(--frame) * var(--vh)); }
+/* The headline and button label are the mockup's own lettering, traced to vector (phone mockup pixels). */
+h1 { position: absolute; left: 50%; top: calc(-82 * var(--k) + var(--h1-y) * var(--u)); width: calc(702 * var(--k)); translate: calc(-50% + var(--h1-x) * var(--u)) 0; line-height: 0; }
+h1 img, .pill img { width: 100%; height: auto; display: block; }
+.pill img { width: 67.5%; margin-inline: auto; }
+.join { position: absolute; inset-inline: 0; top: calc(var(--gap) * var(--u)); display: grid; justify-items: center; }
+
+.pill, .field { height: max(38px, var(--pill-h) * var(--u)); border-radius: 999px; }
+.pill {
+  position: relative; border: 0; padding: 0; cursor: pointer;
+  width: max(156px, var(--pill-w) * var(--u));
+  background: var(--ink); color: #fff;
+}
+.pill::after { content: ""; position: absolute; inset: -6px 0; } /* 44px+ to tap, same look */
+.pill:hover, .field button:hover { background: #262626; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.field { display: flex; width: min(88vw, max(320px, 400 * var(--u))); padding: 4px; border: 1.5px solid var(--ink); background: var(--paper); }
+.field:focus-within { box-shadow: 0 0 0 1px var(--ink); }
+.field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; padding: 0 0 0 1.1em; color: var(--ink); font: 400 max(16px, 20 * var(--u)) / 1 Inter, sans-serif; letter-spacing: -0.01em; }
+.field input::placeholder { color: #666; }
+.field button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+.field button { position: relative; border: 0; border-radius: 999px; padding: 0 1.35em; cursor: pointer; background: var(--ink); color: #fff; font: 500 max(14.5px, 20 * var(--u)) / 1 Inter, sans-serif; }
+.field button::after { content: ""; position: absolute; inset: -8px 0; }
+.field button:disabled { opacity: .55; cursor: default; }
+
+.note { margin-top: 12px; min-height: 1.4em; padding-inline: 24px; text-align: center; font-size: max(14px, 17 * var(--u)); line-height: 1.4; }
+.privacy { padding: 6px 12px; color: var(--ink); font-size: max(14px, 15 * var(--u)); text-underline-offset: 3px; }
+.note.done { margin-top: 0; font-size: max(17px, 24 * var(--u)); }
+
+/* On the dark grass at the foot, in the phone's own letters. */
+.foot { position: absolute; inset-inline: 0; bottom: max(8px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 6px; }
+.foot a { padding: 14px 13px; color: #fff; font-size: 14px; line-height: 1; text-decoration: none; text-shadow: 0 0 5px #000, 0 0 2px #000; }
+.foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot a:focus-visible { outline-color: #fff; outline-offset: -6px; }
